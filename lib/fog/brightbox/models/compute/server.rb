@@ -127,6 +127,16 @@ module Fog
           true
         end
 
+        # Resize the server to a new server type
+        #
+        # @param [String] new_type Identifier or handle of the new server type
+        # @return [Boolean]
+        def resize(new_type)
+          requires :identity
+          merge_attributes(service.resize_server(identity, new_type: new_type))
+          true
+        end
+
         def shutdown
           requires :identity
           service.shutdown_server(identity)

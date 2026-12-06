@@ -137,4 +137,24 @@ describe Fog::Brightbox::Compute::Server do
       assert_kind_of Fog::Brightbox::Compute::Image, @server.snapshot(true)
     end
   end
+
+  describe "#resize" do
+    it "sends new type and updates server type" do
+      subject.id = "srv-12345"
+
+      assert subject.persisted?
+
+      stub_request(:post, "http://localhost/1.0/servers/srv-12345/resize")
+        .with(query: hash_including(:account_id),
+              headers: { "Authorization" => "Bearer FAKECACHEDTOKEN",
+                         "Content-Type" => "application/json" },
+              body: hash_including(new_type: "typ-23456"))
+        .to_return(status: 202,
+                   body: '{"id":"srv-12345","server_type":{"id":"typ-23456"}}',
+                   headers: {})
+
+      assert subject.resize("typ-23456")
+      assert_equal "typ-23456", subject.flavor_id
+    end
+  end
 end

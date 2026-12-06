@@ -1,3 +1,10 @@
+### Unreleased
+
+Changes:
+
+* Add `Server#resize` and `resize_server` request to change the server
+  type of a cloud server
+
 ### 1.12.0 / 2024-12-10
 
 Bug fixes:
