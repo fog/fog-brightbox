@@ -176,6 +176,7 @@ module Fog
       request :reset_secret_application
       request :reset_server
       request :resize_database_server
+      request :resize_server
       request :resize_volume
       request :shutdown_server
       request :snapshot_database_server
